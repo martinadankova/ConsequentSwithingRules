@@ -17,3 +17,14 @@ For a LaTeX build, place the figures at the relative paths used in the main
 
 The [introductory README](reproduction/01_introductory_figures/README.md) records which
 panels have been matched to stored notebook output.
+
+## Use and citation
+
+Anyone may use the original source code provided by this project. If you use
+the code in your work, please cite [this repository](https://github.com/martinadankova/ConsequentSwithingRules)
+and the accompanying manuscript:
+
+> Martina Daňková and Andrea Zemánková. *The Consequent-Switching Implicative
+> Model of Fuzzy Rules*. Manuscript submitted for publication.
+
+We will add the full published citation and DOI when they become available.
