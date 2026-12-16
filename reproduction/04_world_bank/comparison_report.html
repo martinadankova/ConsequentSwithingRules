@@ -1,0 +1,174 @@
+<!doctype html><html lang='cs'><meta charset='utf-8'><title>V3: porovnání konsekventů</title>
+<style>body{font:16px/1.6 system-ui;max-width:1150px;margin:40px auto;padding:0 20px;color:#18212b}table{border-collapse:collapse;width:100%;margin:18px 0}th,td{border-bottom:1px solid #ccd4db;padding:8px;text-align:right}th:first-child,td:first-child{text-align:left}img{width:100%;height:auto}code{background:#edf1f5;padding:2px 4px}h2{margin-top:36px}</style>
+<h1>Experiment v3: trojúhelníkové a lichoběžníkové konsekventy</h1>
+<p>Stejný zmrazený vzorek 192 ekonomik za rok 2022: přístup k elektřině → přístup k čistému vaření. Pět vnějších a tři vnitřní foldy, stejné rozdělení, seed 20261108, stejné vstupní fuzzy množiny i mřížka parametrů. Každý model se ladí samostatně pro každý tvar. Kritérium ladění je CRPS, nikoli MAE.</p>
+<p>Lichoběžníky mají stejné středy 0,25,50,75,100 a stejný poloměr podpory 25 jako původní trojúhelníky. Jádro má poloměr 12.5: <code>B=clip(2-2*abs(y-d)/25,0,1)</code>. Jejich maximum je všude jedna, ale součet členství není jedna. Zachováváme oba původní kvantifikátory; jejich vahám proto u lichoběžníků nepřisuzujeme kategorické pravděpodobnosti ani tvrzení, že se sčítají na jednu.</p>
+<p>Každý výsledný nezáporný score se stejně jako ve v3 normalizuje na hustotu. Nulová plocha znamená uniformní náhradní hustotu; ta je dále stejně jako ostatní hustoty smíšena s uniformní složkou 10⁻⁶. Počty těchto případů jsou uvedeny zvlášť. Nejde o nový test aproximační věty ani o důkaz kauzality.</p>
+<p><strong>Reprodukce původních tabulek v3 prošla:</strong> všechny výsledky trojúhelníkové varianty souhlasí po zaokrouhlení s uloženým článkem.</p>
+<object data='results/consequent_shapes.pdf' type='application/pdf' width='100%' height='470'><a href='results/consequent_shapes.pdf'>Srovnání tvarů konsekventů (PDF)</a></object>
+<h2>simple kvantifikátor: samostatné ladění modelů</h2><table><tr><th>Model</th><th>CRPS trojúh.</th><th>CRPS lichob.</th><th>Rozdíl CRPS</th><th>MAE trojúh.</th><th>MAE lichob.</th><th>Nulová plocha T/L</th></tr>
+<tr><td>Switching</td><td>0.16930</td><td>0.19136</td><td>+0.02206</td><td>27.21</td><td>30.03</td><td>0/0</td></tr>
+<tr><td>Mamdani</td><td>0.17109</td><td>0.19408</td><td>+0.02299</td><td>27.64</td><td>30.52</td><td>0/0</td></tr>
+<tr><td>Separate weighted</td><td>0.24788</td><td>0.24805</td><td>+0.00017</td><td>37.64</td><td>37.66</td><td>187/187</td></tr>
+<tr><td>Single consequent</td><td>0.13153</td><td>0.28795</td><td>+0.15642</td><td>16.63</td><td>33.74</td><td>25/13</td></tr>
+<tr><td>Mixture</td><td>0.17000</td><td>0.19037</td><td>+0.02037</td><td>27.52</td><td>30.07</td><td>0/0</td></tr>
+<tr><td>Marginal</td><td>0.20459</td><td>0.21225</td><td>+0.00766</td><td>34.07</td><td>34.69</td><td>0/0</td></tr>
+</table><p>Nižší CRPS a MAE jsou lepší. Záporný rozdíl znamená zlepšení s lichoběžníky. MAE je v procentních bodech.</p>
+<p>Switching: změna CRPS +13.03 %, změna MAE +2.82 pp. Nejnižší CRPS mezi lichoběžníkovými modely má <strong>Mixture</strong>. To samo o sobě neznamená statisticky prokázaný rozdíl.</p>
+<h3>Stejné parametry jako switching model daného tvaru</h3><table><tr><th>Model</th><th>Triangle CRPS</th><th>Trapezoid CRPS</th></tr>
+<tr><td>Switching</td><td>0.16930</td><td>0.19136</td></tr>
+<tr><td>Mamdani</td><td>0.17306</td><td>0.19408</td></tr>
+<tr><td>Separate weighted</td><td>0.24916</td><td>0.24799</td></tr>
+<tr><td>Single consequent</td><td>0.20575</td><td>0.25121</td></tr>
+<tr><td>Mixture</td><td>0.17235</td><td>0.19037</td></tr>
+<tr><td>Marginal</td><td>0.20459</td><td>0.21225</td></tr>
+</table>
+<h2>confidence kvantifikátor: samostatné ladění modelů</h2><table><tr><th>Model</th><th>CRPS trojúh.</th><th>CRPS lichob.</th><th>Rozdíl CRPS</th><th>MAE trojúh.</th><th>MAE lichob.</th><th>Nulová plocha T/L</th></tr>
+<tr><td>Switching</td><td>0.10512</td><td>0.11569</td><td>+0.01057</td><td>18.55</td><td>20.00</td><td>0/0</td></tr>
+<tr><td>Mamdani</td><td>0.10490</td><td>0.11576</td><td>+0.01086</td><td>18.64</td><td>20.09</td><td>0/0</td></tr>
+<tr><td>Separate weighted</td><td>0.25444</td><td>0.25444</td><td>+0.00000</td><td>38.66</td><td>38.66</td><td>192/192</td></tr>
+<tr><td>Single consequent</td><td>0.09575</td><td>0.10643</td><td>+0.01068</td><td>13.78</td><td>14.73</td><td>53/40</td></tr>
+<tr><td>Mixture</td><td>0.10984</td><td>0.11965</td><td>+0.00981</td><td>19.53</td><td>20.76</td><td>0/0</td></tr>
+<tr><td>Marginal</td><td>0.20459</td><td>0.21225</td><td>+0.00766</td><td>34.07</td><td>34.69</td><td>0/0</td></tr>
+</table><p>Nižší CRPS a MAE jsou lepší. Záporný rozdíl znamená zlepšení s lichoběžníky. MAE je v procentních bodech.</p>
+<p>Switching: změna CRPS +10.05 %, změna MAE +1.45 pp. Nejnižší CRPS mezi lichoběžníkovými modely má <strong>Single consequent</strong>. To samo o sobě neznamená statisticky prokázaný rozdíl.</p>
+<h3>Stejné parametry jako switching model daného tvaru</h3><table><tr><th>Model</th><th>Triangle CRPS</th><th>Trapezoid CRPS</th></tr>
+<tr><td>Switching</td><td>0.10512</td><td>0.11569</td></tr>
+<tr><td>Mamdani</td><td>0.10490</td><td>0.11576</td></tr>
+<tr><td>Separate weighted</td><td>0.25444</td><td>0.25444</td></tr>
+<tr><td>Single consequent</td><td>0.22967</td><td>0.22843</td></tr>
+<tr><td>Mixture</td><td>0.10984</td><td>0.11965</td></tr>
+<tr><td>Marginal</td><td>0.20459</td><td>0.21225</td></tr>
+</table>
+<object data='results/crps_comparison.pdf' type='application/pdf' width='100%' height='470'><a href='results/crps_comparison.pdf'>Srovnání CRPS (PDF)</a></object><h2>Oddělení vlivu tvaru a přeladění</h2><p>Následující lichoběžníkové modely přebírají nastavení m, eta, tau z trojúhelníkové varianty pro tentýž model a fold. Neprobíhá další ladění na testu.</p><table><tr><th>Kvantifikátor</th><th>Model</th><th>Triangle CRPS</th><th>Trapezoid CRPS</th><th>Rozdíl</th><th>MAE T/L</th><th>Nulová plocha L</th></tr>
+<tr><td>simple</td><td>Switching</td><td>0.16930</td><td>0.19213</td><td>+0.02284</td><td>27.21/30.14</td><td>0</td></tr>
+<tr><td>simple</td><td>Mamdani</td><td>0.17109</td><td>0.19408</td><td>+0.02299</td><td>27.64/30.52</td><td>0</td></tr>
+<tr><td>simple</td><td>Separate weighted</td><td>0.24788</td><td>0.24805</td><td>+0.00017</td><td>37.64/37.66</td><td>187</td></tr>
+<tr><td>simple</td><td>Single consequent</td><td>0.13153</td><td>0.28539</td><td>+0.15386</td><td>16.63/33.95</td><td>33</td></tr>
+<tr><td>simple</td><td>Mixture</td><td>0.17000</td><td>0.19037</td><td>+0.02037</td><td>27.52/30.07</td><td>0</td></tr>
+<tr><td>simple</td><td>Marginal</td><td>0.20459</td><td>0.21225</td><td>+0.00766</td><td>34.07/34.69</td><td>0</td></tr>
+<tr><td>confidence</td><td>Switching</td><td>0.10512</td><td>0.11569</td><td>+0.01057</td><td>18.55/20.00</td><td>0</td></tr>
+<tr><td>confidence</td><td>Mamdani</td><td>0.10490</td><td>0.11576</td><td>+0.01086</td><td>18.64/20.09</td><td>0</td></tr>
+<tr><td>confidence</td><td>Separate weighted</td><td>0.25444</td><td>0.25444</td><td>+0.00000</td><td>38.66/38.66</td><td>192</td></tr>
+<tr><td>confidence</td><td>Single consequent</td><td>0.09575</td><td>0.10125</td><td>+0.00550</td><td>13.78/14.35</td><td>48</td></tr>
+<tr><td>confidence</td><td>Mixture</td><td>0.10984</td><td>0.11965</td><td>+0.00981</td><td>19.53/20.76</td><td>0</td></tr>
+<tr><td>confidence</td><td>Marginal</td><td>0.20459</td><td>0.21225</td><td>+0.00766</td><td>34.07/34.69</td><td>0</td></tr>
+</table><object data='results/predictive_densities_comparison.pdf' type='application/pdf' width='100%' height='470'><a href='results/predictive_densities_comparison.pdf'>Prediktivní hustoty pro stejné výstupní řezy (PDF)</a></object>
+<h2>Interpretace a omezení</h2><p>Rozšíření jader mění současně překrytí, fuzzy četnosti a hodnoty vah. Nejde o izolovanou změnu obrázku při zachování vah. Tvar nebyl dodatečně laděn podle testových výsledků; používáme jedinou předem stanovenou variantu s pokrytím jádry. Samostatně laděné a parametricky sjednocené modely odpovídají dvěma odlišným otázkám a jejich pořadí se může lišit.</p>
+<p>Závěry platí pro tuto průřezovou úlohu a převod skóre na hustotu. Metriky s uniformním fallbackem je třeba číst společně s četností jeho použití. Pět foldů nemá nezávislé trénovací vzorky; neuvádíme nepodložené testy statistické významnosti. Indikátor čistého vaření je zčásti modelovaný.</p>
+<p>Původní verze 3 zůstala beze změny. Výsledky po jednotlivých ekonomikách, všechny foldy, zvolené parametry a kontrolní součty jsou ve složce results.</p>
+<h2>Reprodukce</h2><pre>python codes/compare_consequents.py
+python codes/compare_consequents.py --report-only</pre>
+<pre>{
+  &quot;core_sha256&quot;: &quot;84a60cbbd9dbd19b0dfcf90072ccb4b794dcf493fc5e40748751de3f38e2fd18&quot;,
+  &quot;snapshot_sha256&quot;: &quot;0da1b6dfd5469115f5c3299668be70c13179d8879b3762650628d34db97bd3fa&quot;,
+  &quot;seed&quot;: 20261108,
+  &quot;settings&quot;: [
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      3
+    ],
+    [
+      3,
+      0,
+      10
+    ],
+    [
+      3,
+      0.25,
+      1
+    ],
+    [
+      3,
+      0.25,
+      3
+    ],
+    [
+      3,
+      0.25,
+      10
+    ],
+    [
+      5,
+      0,
+      1
+    ],
+    [
+      5,
+      0,
+      3
+    ],
+    [
+      5,
+      0,
+      10
+    ],
+    [
+      5,
+      0.25,
+      1
+    ],
+    [
+      5,
+      0.25,
+      3
+    ],
+    [
+      5,
+      0.25,
+      10
+    ],
+    [
+      7,
+      0,
+      1
+    ],
+    [
+      7,
+      0,
+      3
+    ],
+    [
+      7,
+      0,
+      10
+    ],
+    [
+      7,
+      0.25,
+      1
+    ],
+    [
+      7,
+      0.25,
+      3
+    ],
+    [
+      7,
+      0.25,
+      10
+    ]
+  ],
+  &quot;grid_points&quot;: 201,
+  &quot;numpy&quot;: &quot;1.26.0&quot;,
+  &quot;sklearn&quot;: &quot;1.3.1&quot;,
+  &quot;python&quot;: &quot;3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]&quot;,
+  &quot;matplotlib&quot;: &quot;3.8.0&quot;,
+  &quot;economies&quot;: 192,
+  &quot;raw_json_sha256&quot;: {
+    &quot;cooking.json&quot;: &quot;9f1a7f6c18cc0be8915edce765dc65ba437795e3e132a864c1fd9a8c44004103&quot;,
+    &quot;countries.json&quot;: &quot;c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce&quot;,
+    &quot;electricity.json&quot;: &quot;a7c3d1a1207dba2108ebfad571123222dab76e10c5da379171f7dcf722f4a530&quot;
+  },
+  &quot;driver_sha256&quot;: &quot;2b9f1dbd0aaadcc0460a9e4d6e7998225b9147af8c068ac951f1845a207ec413&quot;,
+  &quot;triangle_manuscript_reproduction&quot;: &quot;PASS&quot;,
+  &quot;fold_matching&quot;: &quot;PASS&quot;,
+  &quot;density_normalization&quot;: &quot;PASS&quot;,
+  &quot;trapezoid&quot;: &quot;min(1, max(0, 2 - 2*abs(y-center)/25))&quot;
+}</pre></html>

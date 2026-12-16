@@ -1,0 +1,193 @@
+iso3,economy,electricity,clean_cooking
+AFG,Afghanistan,85.3,31
+AGO,Angola,48.5,53
+ALB,Albania,100,87
+AND,Andorra,100,100
+ARE,United Arab Emirates,100,99
+ARG,Argentina,100,100
+ARM,Armenia,100,99
+ATG,Antigua and Barbuda,100,99
+AUS,Australia,100,100
+AUT,Austria,100,96
+AZE,Azerbaijan,100,98
+BDI,Burundi,10.3,0
+BEL,Belgium,100,100
+BEN,Benin,56.5,7
+BFA,Burkina Faso,19.5,15
+BGD,Bangladesh,99.4,27
+BGR,Bulgaria,100,97
+BHR,Bahrain,100,100
+BHS,"Bahamas, The",100,100
+BIH,Bosnia and Herzegovina,100,62
+BLR,Belarus,100,100
+BLZ,Belize,98.6,88
+BOL,Bolivia,99.9,89
+BRA,Brazil,100,97
+BRB,Barbados,100,100
+BRN,Brunei Darussalam,100,100
+BTN,Bhutan,100,91
+BWA,Botswana,75.9,69
+CAF,Central African Republic,15.7,1
+CAN,Canada,100,100
+CHE,Switzerland,100,100
+CHL,Chile,100,95
+CHN,China,100,88
+CIV,Cote d'Ivoire,70.4,43
+CMR,Cameroon,71,30
+COD,"Congo, Dem. Rep.",21.5,4
+COG,"Congo, Rep.",50.6,36
+COL,Colombia,100,92
+COM,Comoros,89.9,10
+CPV,Cabo Verde,97.1,86
+CRI,Costa Rica,100,97
+CUB,Cuba,100,95
+CYP,Cyprus,100,99
+CZE,Czechia,100,99
+DEU,Germany,100,100
+DJI,Djibouti,65,39
+DMA,Dominica,100,93
+DNK,Denmark,100,100
+DOM,Dominican Republic,98.1,93
+DZA,Algeria,100,100
+ECU,Ecuador,100,95
+EGY,"Egypt, Arab Rep.",100,100
+ERI,Eritrea,55.4,20
+ESP,Spain,100,97
+EST,Estonia,100,96
+ETH,Ethiopia,55,7
+FIN,Finland,100,100
+FJI,Fiji,92,57
+FRA,France,100,100
+FSM,"Micronesia, Fed. Sts.",85.3,32
+GAB,Gabon,93.5,92
+GBR,United Kingdom,100,100
+GEO,Georgia,100,93
+GHA,Ghana,85.1,31
+GIN,Guinea,47.7,2
+GMB,"Gambia, The",65.4,3
+GNB,Guinea-Bissau,37.4,2
+GNQ,Equatorial Guinea,67,48
+GRC,Greece,100,100
+GRD,Grenada,94.2,96
+GTM,Guatemala,99.1,48
+GUY,Guyana,93,79
+HND,Honduras,94.4,55
+HRV,Croatia,100,96
+HTI,Haiti,49.3,5
+HUN,Hungary,100,98
+IDN,Indonesia,100,87
+IND,India,99.2,75
+IRL,Ireland,100,100
+IRN,"Iran, Islamic Rep.",100,99
+IRQ,Iraq,100,99
+ISL,Iceland,100,100
+ISR,Israel,100,100
+ITA,Italy,100,99
+JAM,Jamaica,100,92
+JOR,Jordan,100,100
+JPN,Japan,100,100
+KAZ,Kazakhstan,100,96
+KEN,Kenya,76,27
+KGZ,Kyrgyz Republic,99.7,80
+KHM,Cambodia,92.3,49
+KIR,Kiribati,94.4,19
+KNA,St. Kitts and Nevis,100,95
+KOR,"Korea, Rep.",100,100
+KWT,Kuwait,100,100
+LAO,Lao PDR,100,9
+LBN,Lebanon,100,90
+LBR,Liberia,31.8,1
+LBY,Libya,70,95
+LCA,St. Lucia,100,98
+LKA,Sri Lanka,100,32
+LSO,Lesotho,50,54
+LTU,Lithuania,100,99
+LUX,Luxembourg,100,100
+LVA,Latvia,100,91
+MAR,Morocco,100,97
+MCO,Monaco,100,100
+MDA,Moldova,100,98
+MDG,Madagascar,36.1,2
+MDV,Maldives,100,100
+MEX,Mexico,100,87
+MHL,Marshall Islands,100,78
+MKD,North Macedonia,100,85
+MLI,Mali,53,1
+MLT,Malta,100,100
+MMR,Myanmar,73.7,42
+MNE,Montenegro,100,70
+MNG,Mongolia,100,55
+MOZ,Mozambique,33.2,7
+MRT,Mauritania,49,53
+MUS,Mauritius,100,99
+MWI,Malawi,14,2
+MYS,Malaysia,100,100
+NAM,Namibia,56.2,44
+NER,Niger,19.5,5
+NGA,Nigeria,60.5,24
+NIC,Nicaragua,86.5,61
+NLD,Netherlands,100,100
+NOR,Norway,100,100
+NPL,Nepal,91.3,43
+NRU,Naoero,100,99
+NZL,New Zealand,100,99
+OMN,Oman,100,100
+PAK,Pakistan,95,50
+PAN,Panama,95,93
+PER,Peru,96.2,90
+PHL,Philippines,94.8,61
+PLW,Palau,100,96
+PNG,Papua New Guinea,19,11
+POL,Poland,100,98
+PRK,"Korea, Dem. People's Rep.",54.7,18
+PRT,Portugal,100,99
+PRY,Paraguay,100,74
+QAT,Qatar,100,100
+ROU,Romania,100,95
+RUS,Russian Federation,100,100
+RWA,Rwanda,50.6,6
+SAU,Saudi Arabia,100,100
+SDN,Sudan,63.2,49
+SEN,Senegal,67.9,35
+SGP,Singapore,100,100
+SLB,Solomon Islands,76,13
+SLE,Sierra Leone,29.4,1
+SLV,El Salvador,100,94
+SMR,San Marino,100,100
+SOM,"Somalia, Fed. Rep.",48.9,4
+SRB,Serbia,100,86
+SSD,South Sudan,8.4,0
+STP,Sao Tome and Principe,78,5
+SUR,Suriname,99,94
+SVK,Slovak Republic,100,99
+SVN,Slovenia,100,98
+SWE,Sweden,100,100
+SWZ,Eswatini,82.3,53
+SYC,Seychelles,100,99
+SYR,Syrian Arab Republic,89,96
+TCD,Chad,11.7,9
+TGO,Togo,57.2,13
+THA,Thailand,99.9,87
+TJK,Tajikistan,100,87
+TKM,Turkmenistan,100,100
+TLS,Timor-Leste,99.7,16
+TON,Tonga,100,88
+TTO,Trinidad and Tobago,100,100
+TUN,Tunisia,100,100
+TUR,Turkiye,100,98
+TUV,Tuvalu,100,82
+TZA,Tanzania,45.8,9
+UGA,Uganda,47.1,2
+UKR,Ukraine,100,96
+URY,Uruguay,100,99
+USA,United States,100,100
+UZB,Uzbekistan,100,94
+VCT,St. Vincent and the Grenadines,100,97
+VEN,"Venezuela, RB",100,91
+VNM,Viet Nam,100,88
+VUT,Vanuatu,70,19
+WSM,Samoa,98.3,57
+YEM,"Yemen, Rep.",76,48
+ZAF,South Africa,86.5,89
+ZMB,Zambia,47.8,10
+ZWE,Zimbabwe,50.1,35

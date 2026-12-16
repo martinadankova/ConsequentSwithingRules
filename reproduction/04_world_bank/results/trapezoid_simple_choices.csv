@@ -1,0 +1,31 @@
+fold,model,m,eta,tau
+1,Switching,7,0,10
+1,Mamdani,7,0,10
+1,Separate weighted,7,0,3
+1,Single consequent,5,0,10
+1,Mixture,7,0,10
+1,Marginal,,,
+2,Switching,7,0,10
+2,Mamdani,7,0,10
+2,Separate weighted,7,0,10
+2,Single consequent,7,0.25,10
+2,Mixture,7,0,10
+2,Marginal,,,
+3,Switching,7,0,10
+3,Mamdani,7,0,10
+3,Separate weighted,7,0,10
+3,Single consequent,7,0.25,10
+3,Mixture,7,0,10
+3,Marginal,,,
+4,Switching,7,0,10
+4,Mamdani,7,0,10
+4,Separate weighted,7,0,10
+4,Single consequent,7,0.25,10
+4,Mixture,7,0,10
+4,Marginal,,,
+5,Switching,7,0,10
+5,Mamdani,7,0,10
+5,Separate weighted,5,0,10
+5,Single consequent,5,0,10
+5,Mixture,7,0,10
+5,Marginal,,,

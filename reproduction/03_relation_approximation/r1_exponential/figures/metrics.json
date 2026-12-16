@@ -1,0 +1,16 @@
+{
+  "0.35": {
+    "h": 0.35,
+    "x_centers": 16,
+    "y_centers": 13,
+    "grid_max_error": 0.41607161919458907,
+    "grid_mean_error": 0.0659796311216195
+  },
+  "0.1": {
+    "h": 0.1,
+    "x_centers": 51,
+    "y_centers": 41,
+    "grid_max_error": 0.16981711546817602,
+    "grid_mean_error": 0.018417451638900205
+  }
+}

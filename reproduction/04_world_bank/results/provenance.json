@@ -1,0 +1,113 @@
+{
+  "core_sha256": "84a60cbbd9dbd19b0dfcf90072ccb4b794dcf493fc5e40748751de3f38e2fd18",
+  "snapshot_sha256": "0da1b6dfd5469115f5c3299668be70c13179d8879b3762650628d34db97bd3fa",
+  "seed": 20261108,
+  "settings": [
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      3
+    ],
+    [
+      3,
+      0,
+      10
+    ],
+    [
+      3,
+      0.25,
+      1
+    ],
+    [
+      3,
+      0.25,
+      3
+    ],
+    [
+      3,
+      0.25,
+      10
+    ],
+    [
+      5,
+      0,
+      1
+    ],
+    [
+      5,
+      0,
+      3
+    ],
+    [
+      5,
+      0,
+      10
+    ],
+    [
+      5,
+      0.25,
+      1
+    ],
+    [
+      5,
+      0.25,
+      3
+    ],
+    [
+      5,
+      0.25,
+      10
+    ],
+    [
+      7,
+      0,
+      1
+    ],
+    [
+      7,
+      0,
+      3
+    ],
+    [
+      7,
+      0,
+      10
+    ],
+    [
+      7,
+      0.25,
+      1
+    ],
+    [
+      7,
+      0.25,
+      3
+    ],
+    [
+      7,
+      0.25,
+      10
+    ]
+  ],
+  "grid_points": 201,
+  "numpy": "1.26.0",
+  "sklearn": "1.3.1",
+  "python": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]",
+  "matplotlib": "3.8.0",
+  "economies": 192,
+  "raw_json_sha256": {
+    "cooking.json": "9f1a7f6c18cc0be8915edce765dc65ba437795e3e132a864c1fd9a8c44004103",
+    "countries.json": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+    "electricity.json": "a7c3d1a1207dba2108ebfad571123222dab76e10c5da379171f7dcf722f4a530"
+  },
+  "driver_sha256": "2b9f1dbd0aaadcc0460a9e4d6e7998225b9147af8c068ac951f1845a207ec413",
+  "triangle_manuscript_reproduction": "PASS",
+  "fold_matching": "PASS",
+  "density_normalization": "PASS",
+  "trapezoid": "min(1, max(0, 2 - 2*abs(y-center)/25))"
+}

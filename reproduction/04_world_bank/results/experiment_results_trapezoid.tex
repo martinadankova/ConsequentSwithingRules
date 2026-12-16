@@ -1,0 +1,33 @@
+\begin{table}[htbp]\centering
+\caption{Simple support quantifier: trapezoidal consequents; independently tuned nested cross-validation.}
+\label{tab:wdi-trap-simple}
+\begin{tabular}{lrrr}\toprule Model & CRPS/100 & MAE (pp) & Zero area\\\midrule
+Switching & 0.19136 & 30.03 & 0 \\
+Mamdani & 0.19408 & 30.52 & 0 \\
+Separate weighted & 0.24805 & 37.66 & 187 \\
+Single consequent & 0.28795 & 33.74 & 13 \\
+Mixture & 0.19037 & 30.07 & 0 \\
+Marginal & 0.21225 & 34.69 & 0 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering
+\caption{Conditional-confidence quantifier: trapezoidal consequents; independently tuned nested cross-validation.}
+\label{tab:wdi-trap-confidence}
+\begin{tabular}{lrrr}\toprule Model & CRPS/100 & MAE (pp) & Zero area\\\midrule
+Switching & 0.11569 & 20.00 & 0 \\
+Mamdani & 0.11576 & 20.09 & 0 \\
+Separate weighted & 0.25444 & 38.66 & 192 \\
+Single consequent & 0.10643 & 14.73 & 40 \\
+Mixture & 0.11965 & 20.76 & 0 \\
+Marginal & 0.21225 & 34.69 & 0 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering
+\caption{Trapezoidal consequents: CRPS/100 at the settings selected for the switching model.}
+\label{tab:wdi-trap-matched}
+\begin{tabular}{lrr}\toprule Model & Simple & Conditional\\\midrule
+Switching & 0.19136 & 0.11569 \\
+Mamdani & 0.19408 & 0.11576 \\
+Separate weighted & 0.24799 & 0.25444 \\
+Single consequent & 0.25121 & 0.22843 \\
+Mixture & 0.19037 & 0.11965 \\
+Marginal & 0.21225 & 0.21225 \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,137 @@
+\section{World Bank experiment with trapezoidal fuzzy sets}
+\label{sec:wdi-trapezoidal}
+
+We evaluate the consequent-switching model on a prediction task in
+which the same input can be associated with a range of output values.
+The experiment uses the 2022 cross-section of the World Bank's World
+Development Indicators. The input is access to electricity
+(\texttt{EG.ELC.ACCS.ZS}) and the output is access to clean fuels and
+technologies for cooking (\texttt{EG.CFT.ACCS.ZS}), both expressed as
+percentages of the population. We retain the 192 economies with both
+measurements in the archived snapshot and give each economy equal weight.
+
+\subsection{Trapezoidal antecedents and consequents}
+
+Let $X=Y=[0,100]$ and write $[z]_0^1=\min\{1,\max\{0,z\}\}$.
+For $m$ equally spaced antecedent centers $c_i$ including both
+endpoints, with spacing $s=100/(m-1)$ and overlap parameter
+$\eta\geq0$, define
+\[
+ A_i(x)=\left[\frac{1+\eta-|x-c_i|/s}{1/2+\eta}\right]_0^1.
+\]
+For consequent centers $d_j\in\{0,25,50,75,100\}$, define
+\[
+ B_j(y)=\left[2-\frac{2|y-d_j|}{25}\right]_0^1.
+\]
+The endpoint sets are shoulders on the bounded domains. Each
+antecedent is one within distance $s/2$ of its center, and each
+consequent is one within distance $12.5$ of its center. Every point
+in either domain is within the corresponding distance of a center.
+Hence
+\[
+ \sup_i A_i(x)=1\quad(x\in X),\qquad
+ \sup_j B_j(y)=1\quad(y\in Y).
+\]
+Both families thus satisfy the degree-one kernel cover used in the
+theoretical analysis. The consequent memberships can sum to more than
+one where the sets overlap (Figure~\ref{fig:wdi-trap-memberships}).
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{experiment_world_bank/results/consequent_shapes.pdf}
+ \caption{Trapezoidal membership functions for the five clean-cooking
+ access consequents, with centers at $0\%$, $25\%$, $50\%$, $75\%$, and
+ $100\%$. The flat tops cover the entire output domain, so at each
+ access level at least one consequent has membership degree one.}
+ \label{fig:wdi-trap-memberships}
+\end{figure}
+
+\subsection{Rule weights and predictive evaluation}
+
+We compute product four-fold cells on the training economies. In
+particular, $a_{ij}=\sum_k A_i(x_k)B_j(y_k)$ and
+$b_{ij}=\sum_k A_i(x_k)(1-B_j(y_k))$. The primary weighting
+scheme uses the simple quantifier $w_{ij}=\min(1,a_{ij}/\tau)$
+with raw fuzzy counts. For sensitivity analysis we also use smoothed
+conditional-confidence weights
+$w_{ij}=(a_{ij}+\tau/5)/(a_{ij}+b_{ij}+\tau)$.
+These estimate individual consequent memberships and can sum to
+more than one across consequents.
+
+Let $I_P(u,v)=1$ if $u\leq v$ and $I_P(u,v)=v/u$ otherwise.
+With $C_i(y)=\max_j w_{ij}B_j(y)$ and
+$j_i^*=\arg\max_j w_{ij}$ (ties broken by the smaller center),
+we compare the following scores:
+\begin{align*}
+ S_{\mathrm{sw}}(x,y)&=\min_i I_P(A_i(x),C_i(y)),\
+ S_{\mathrm{M}}(x,y)&=\max_i A_i(x)C_i(y),\
+ S_{\mathrm{sep}}(x,y)&=\min_{i,j} I_P(w_{ij}A_i(x),B_j(y)),\
+ S_{\mathrm{single}}(x,y)&=\min_i I_P(A_i(x),B_{j_i^*}(y)),\
+ S_{\mathrm{mix}}(x,y)&=\sum_{i,j}A_i(x)w_{ij}B_j(y),\
+ S_0(y)&=\sum_j\left(\frac{1}{n_{\mathrm{train}}}
+                 \sum_k B_j(y_k)\right) B_j(y).
+\end{align*}
+These are the switching, weighted Mamdani, separate weighted
+implication, single-consequent implication, additive mixture,
+and marginal scores, respectively.
+
+For a fixed input we normalize a positive-area score to a density
+on $[0,100]$. For a zero-area score we use the uniform density,
+and all densities receive a uniform mixture weight of $10^{-6}$.
+We use five outer folds and three inner folds on shared splits.
+Each model and weighting scheme is tuned separately by inner-fold
+CRPS over $m\in\{3,5,7\}$, $\eta\in\{0,0.25\}$, and
+$\tau\in\{1,3,10\}$. The marginal baseline has no tuned
+parameters. We report the continuous ranked probability score
+(CRPS) divided by 100 and the mean absolute error (MAE) of the
+predictive mean in percentage points.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Out-of-fold performance for trapezoidal fuzzy sets.
+ Zero counts the test economies whose raw score had zero area
+ and required the uniform fallback. Lower CRPS and MAE are better.}
+ \label{tab:wdi-trap-results}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ & \multicolumn{3}{c}{Simple quantifier}
+ & \multicolumn{3}{c}{Conditional confidence} \\
+ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+ Model & CRPS/100 & MAE & Zero & CRPS/100 & MAE & Zero \\
+ \midrule
+ Switching          & 0.19136 & 30.03 &   0 & 0.11569 & 20.00 &   0 \\
+ Weighted Mamdani   & 0.19408 & 30.52 &   0 & 0.11576 & 20.09 &   0 \\
+ Separate weighted  & 0.24805 & 37.66 & 187 & 0.25444 & 38.66 & 192 \\
+ Single consequent  & 0.28795 & 33.74 &  13 & 0.10643 & 14.73 &  40 \\
+ Additive mixture   & 0.19037 & 30.07 &   0 & 0.11965 & 20.76 &   0 \\
+ Marginal           & 0.21225 & 34.69 &   0 & 0.21225 & 34.69 &   0 \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Results}
+
+The switching model gives positive-area scores in all 192 test
+cases under both weighting schemes (Table~\ref{tab:wdi-trap-results}).
+With simple weights, the additive mixture has the lowest mean CRPS
+($0.19037$), closely followed by switching ($0.19136$). With
+conditional-confidence weights, the single-consequent model has the
+lowest mean CRPS ($0.10643$), with 40 cases relying on the uniform
+fallback. Switching ($0.11569$) and weighted Mamdani ($0.11576$)
+have similar CRPS and need no fallback. In the separate weighted
+model, simultaneous constraints from individual consequents yield
+zero area in 187 cases with simple weights and in all 192 cases
+with conditional-confidence weights. In those cases the predictive
+scores describe the uniform fallback.
+
+In the paired comparison with the original triangular consequents,
+on the same economies and folds, switching has higher mean CRPS
+with trapezoids under both weighting schemes ($0.19136$ versus
+$0.16930$ for simple weights and $0.11569$ versus $0.10512$ for
+conditional confidence). The increase also appears when the
+trapezoidal model uses the settings selected for the triangular
+model. Degree-one kernel cover is a geometric property of the
+families. Predictive accuracy here also depends on the memberships
+entering the estimated rule weights and on score normalization.
+These results describe one cross-section and the particular
+membership functions evaluated.
