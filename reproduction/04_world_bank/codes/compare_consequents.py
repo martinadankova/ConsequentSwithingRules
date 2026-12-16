@@ -14,6 +14,7 @@ import sklearn
 from sklearn.model_selection import KFold
 
 import experiment_core as core
+from defuzzification import export_comparison, point_predictions
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
@@ -59,7 +60,15 @@ def checks():
         np.testing.assert_allclose(crps[0],expected,atol=5e-6)
         np.testing.assert_allclose(mae[0],abs(50-outcomes),atol=1e-10)
         np.testing.assert_array_equal(zero[0],np.full(len(outcomes),level==0))
-    print("Geometry and logical boundary checks: PASS",flush=True)
+    grid = np.linspace(0, 100, 5)
+    score = np.array([[2, 0, 2, 0, 1], [1, 1, 1, 1, 1]])
+    density = score / np.trapz(score, grid, axis=-1)[:, None]
+    np.testing.assert_allclose(
+        point_predictions(density, grid),
+        [[150 / 3.5, 25, 50, 0, 50, 25, 75], [50, 50, 50, 0, 100, 0, 100]],
+        atol=1e-10,
+    )
+    print("Geometry, logical boundaries, and defuzzification checks: PASS",flush=True)
 
 
 def save_run(path,run):
@@ -274,6 +283,8 @@ def main():
     fold_reference=runs[("triangle","simple")][3]
     for run in runs.values():np.testing.assert_array_equal(run[3],fold_reference)
     export_runs(runs,codes);frozen=frozen_triangle_settings(runs,x,y,codes)
+    trapezoidal_runs = {name: runs[("trapezoid", name)] for name, _ in QUANTIFIERS}
+    export_comparison(OUT, trapezoidal_runs, y, codes)
     tables(runs);plots(runs,x,y)
     provenance=dict(**config,python=sys.version,matplotlib=matplotlib.__version__,economies=len(rows),
                     raw_json_sha256={p.name:sha(p) for p in sorted(data.glob("*.json"))},
